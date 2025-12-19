@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<configuration>
+    <!-- Аппендер для КОНСОЛИ (действия пользователя) -->
+    <appender name="CONSOLE" class="ch.qos.logback.core.ConsoleAppender">
+        <encoder>
+            <pattern>%d{HH:mm:ss} [%thread] %-5level %logger{36} - %msg%n</pattern>
+        </encoder>
+    </appender>
+
+    <!-- Аппендер для ФАЙЛА (ошибки) -->
+    <appender name="FILE" class="ch.qos.logback.core.FileAppender">
+        <file>weather_app_errors.log</file>  <!-- ИМЯ ФАЙЛА -->
+        <append>true</append>
+        <encoder>
+            <pattern>%d{yyyy-MM-dd HH:mm:ss} [%thread] %-5level %logger{36} - %msg%n</pattern>
+        </encoder>
+    </appender>
+
+    <!-- Настройки логирования -->
+    <root level="info">  <!-- INFO и выше -->
+        <!-- ВСЕ логи (info, warn, error) идут в консоль -->
+        <appender-ref ref="CONSOLE" />
+
+        <!-- Только ERROR логи идут в файл -->
+        <logger name="weatherapp" level="error">
+            <appender-ref ref="FILE" />
+        </logger>
+    </root>
+</configuration>
